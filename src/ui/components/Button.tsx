@@ -11,11 +11,11 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-cyan-500 text-slate-950 hover:bg-cyan-400 focus-visible:outline-cyan-500",
+    "bg-accent text-white hover:bg-accent-hover focus-visible:outline-accent",
   secondary:
-    "bg-surface-muted text-foreground hover:bg-border focus-visible:outline-cyan-500",
+    "border border-border bg-surface text-foreground hover:bg-surface-muted focus-visible:outline-accent",
   ghost:
-    "text-foreground-muted hover:bg-surface-muted hover:text-foreground focus-visible:outline-cyan-500",
+    "text-foreground-muted hover:bg-surface-muted hover:text-foreground focus-visible:outline-accent",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -34,7 +34,7 @@ export function Button({
   return (
     <button
       className={[
-        "inline-flex items-center justify-center rounded-xl font-semibold transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",
         variantStyles[variant],

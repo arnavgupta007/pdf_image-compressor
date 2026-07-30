@@ -15,9 +15,14 @@ export default {
           DEFAULT: "rgb(var(--color-foreground) / <alpha-value>)",
           muted: "rgb(var(--color-foreground-muted) / <alpha-value>)",
         },
+        accent: {
+          DEFAULT: "rgb(var(--color-accent) / <alpha-value>)",
+          hover: "rgb(var(--color-accent-hover) / <alpha-value>)",
+        },
       },
       boxShadow: {
-        soft: "0 24px 80px rgb(15 23 42 / 0.14)",
+        soft: "0 1px 2px rgb(17 24 39 / 0.04), 0 12px 32px rgb(17 24 39 / 0.08)",
+        lift: "0 2px 4px rgb(17 24 39 / 0.05), 0 18px 48px rgb(17 24 39 / 0.12)",
       },
     },
   },

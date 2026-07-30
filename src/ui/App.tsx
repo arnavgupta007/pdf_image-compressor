@@ -9,11 +9,12 @@ import { TopNav } from "./shell/TopNav";
 export function App() {
   const { currentRoute, navigate, path } = useAppRouter();
   const [isDarkMode, setIsDarkMode] = useState(() =>
-    document.documentElement.classList.contains("dark"),
+    window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDarkMode);
+    document.documentElement.classList.toggle("light", !isDarkMode);
   }, [isDarkMode]);
 
   const page = useMemo(() => {
@@ -33,7 +34,6 @@ export function App() {
     <AppLayout
       nav={
         <TopNav
-          activePath={path}
           isDarkMode={isDarkMode}
           onNavigate={navigate}
           onToggleTheme={() => setIsDarkMode((value) => !value)}

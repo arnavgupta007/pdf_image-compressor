@@ -9,7 +9,7 @@ export function Eyebrow({ children, className = "", ...props }: TypographyProps)
   return (
     <p
       className={[
-        "text-sm font-semibold uppercase tracking-[0.18em] text-cyan-600 dark:text-cyan-300",
+        "text-sm font-semibold uppercase tracking-[0.2em] text-foreground-muted",
         className,
       ].join(" ")}
       {...props}
@@ -46,4 +46,3 @@ export function Text({ children, className = "", ...props }: TypographyProps) {
     </p>
   );
 }
-

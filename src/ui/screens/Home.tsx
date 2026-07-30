@@ -1,29 +1,38 @@
-import { Button, Card, Eyebrow, Heading, Text } from "../components";
+import {
+  ArrowRightIcon,
+  CompressIcon,
+  Eyebrow,
+  FileIcon,
+  Heading,
+  ImageIcon,
+  ResizeIcon,
+  Text,
+} from "../components";
 import { featureRoutes } from "../navigation/routes";
 
 const homeActions = [
   {
     title: "Compress Images",
     description: "Reduce image file size for sharing and storage.",
-    accent: "from-cyan-400 to-blue-500",
+    Icon: ImageIcon,
     path: "/compress-images",
   },
   {
     title: "Images to PDF",
     description: "Prepare selected images for a clean PDF export.",
-    accent: "from-emerald-400 to-teal-500",
+    Icon: FileIcon,
     path: "/images-to-pdf",
   },
   {
     title: "Resize Images",
     description: "Create image dimensions that fit your output needs.",
-    accent: "from-amber-300 to-orange-500",
+    Icon: ResizeIcon,
     path: "/resize-images",
   },
   {
     title: "Compress PDF",
     description: "Optimize PDF documents for lighter delivery.",
-    accent: "from-rose-400 to-fuchsia-500",
+    Icon: CompressIcon,
     path: "/compress-pdf",
   },
 ].map((action) => ({
@@ -39,7 +48,7 @@ type HomeProps = {
 
 export function Home({ onNavigate }: HomeProps) {
   return (
-    <section className="flex flex-1 flex-col justify-center py-8">
+    <section className="flex flex-1 flex-col justify-center py-4">
       <div className="max-w-3xl">
         <Eyebrow>PDF & Image Compressor</Eyebrow>
         <Heading>Fast desktop tools for everyday file cleanup.</Heading>
@@ -49,33 +58,30 @@ export function Home({ onNavigate }: HomeProps) {
         </Text>
       </div>
 
-      <div className="mt-12 grid gap-5 sm:grid-cols-2">
+      <div className="mt-12 grid gap-6 xl:grid-cols-2">
         {homeActions.map((action) => (
-          <Card
-            className="group flex min-h-64 flex-col justify-between overflow-hidden"
+          <button
+            aria-label={action.title}
+            className="group flex min-h-44 items-center gap-8 rounded-[20px] border border-border bg-surface p-8 text-left shadow-soft transition duration-150 hover:-translate-y-0.5 hover:scale-[1.005] hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             key={action.title}
+            onClick={() => onNavigate(action.path)}
+            type="button"
           >
-            <div>
-              <div
-                className={[
-                  "mb-8 h-2 w-24 rounded-full bg-gradient-to-r",
-                  action.accent,
-                ].join(" ")}
-              />
-              <h2 className="text-2xl font-semibold tracking-normal text-foreground">
-                {action.title}
-              </h2>
-              <Text className="mt-3 max-w-sm">{action.description}</Text>
-            </div>
+            <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[18px] border border-border bg-surface-muted text-foreground">
+              <action.Icon className="h-10 w-10" />
+            </span>
 
-            <Button
-              className="mt-8 w-full"
-              onClick={() => onNavigate(action.path)}
-              size="lg"
-            >
-              Select
-            </Button>
-          </Card>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xl font-semibold text-foreground">
+                {action.title}
+              </span>
+              <span className="mt-3 block max-w-sm text-base leading-7 text-foreground-muted">
+                {action.description}
+              </span>
+            </span>
+
+            <ArrowRightIcon className="h-7 w-7 shrink-0 text-foreground transition-transform duration-150 group-hover:translate-x-1" />
+          </button>
         ))}
       </div>
     </section>

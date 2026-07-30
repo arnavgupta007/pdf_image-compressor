@@ -8,8 +8,8 @@ export function Card({ children, className = "", ...props }: CardProps) {
   return (
     <article
       className={[
-        "rounded-3xl border border-border bg-surface p-6 shadow-soft",
-        "transition-colors duration-200",
+        "rounded-[20px] border border-border bg-surface p-6 shadow-soft",
+        "transition-colors duration-150",
         className,
       ].join(" ")}
       {...props}
@@ -18,4 +18,3 @@ export function Card({ children, className = "", ...props }: CardProps) {
     </article>
   );
 }
-

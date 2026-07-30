@@ -1,4 +1,6 @@
-import { Button, Card, Eyebrow, Heading, Text } from "../components";
+import { Button, Eyebrow, Heading, Text } from "../components";
+import { ImageImporter } from "../file-import/ImageImporter";
+import { PdfImporter } from "../file-import/PdfImporter";
 import type { AppRoute } from "../navigation/routes";
 
 type FeaturePlaceholderProps = {
@@ -10,17 +12,23 @@ export function FeaturePlaceholder({
   onNavigateHome,
   route,
 }: FeaturePlaceholderProps) {
+  const importer =
+    route.path === "/compress-pdf" ? <PdfImporter /> : <ImageImporter />;
+
   return (
-    <section className="flex flex-1 items-center py-8">
-      <Card className="w-full max-w-3xl p-8 sm:p-10">
-        <Eyebrow>Feature</Eyebrow>
-        <Heading>{route.title}</Heading>
-        <Text className="mt-5 max-w-2xl">{route.description}</Text>
-        <Button className="mt-8" onClick={onNavigateHome} size="lg">
+    <section className="flex flex-1 flex-col py-4">
+      <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <Eyebrow>Feature</Eyebrow>
+          <Heading>{route.title}</Heading>
+          <Text className="mt-5 max-w-2xl">{route.description}</Text>
+        </div>
+        <Button onClick={onNavigateHome} size="lg" variant="secondary">
           Back to Home
         </Button>
-      </Card>
+      </div>
+
+      {importer}
     </section>
   );
 }
-
